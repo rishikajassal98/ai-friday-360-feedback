@@ -44,8 +44,28 @@ test('offline analysis returns scores, themes and recommendations', async () => 
     { id: 2, source: 'peer', rating: 5, comment: 'Brilliant at debugging and very helpful.' },
   ];
   const { result, mode } = await analyze({ role: 'Engineer' }, items);
-  assert.equal(mode, 'rules');
+  assert.equal(mode, 'nlp');
   assert.ok(result.by_source.manager < 0 && result.by_source.peer > 0);
   assert.ok(result.growth_areas.includes('Communication'));
   assert.equal(result.recommendations[0].theme, 'Communication');
+});
+
+test('sentence scores read workplace language', async () => {
+  const { sentenceScore } = await import('../lib/analyze.js');
+  assert.ok(sentenceScore('Brilliant at debugging.') > 0.5);
+  assert.ok(sentenceScore('Two dashboards slipped by more than a week.') < 0);
+  assert.ok(sentenceScore('Product teams feel out of the loop.') < 0);
+});
+
+test('self review gaps become blind spots and hidden strengths', async () => {
+  const items = [
+    { id: 1, source: 'self', rating: null, comment: 'I communicate clearly with every team.' },
+    { id: 2, source: 'peer', rating: null, comment: 'Her updates to stakeholders are late and unclear.' },
+    { id: 3, source: 'self', rating: null, comment: 'I am not sure my work is visible to leadership.' },
+    { id: 4, source: 'manager', rating: null, comment: 'Her research had great impact on the product.' },
+  ];
+  const { result } = await analyze({}, items);
+  assert.match(result.blind_spots[0], /^Communication/);
+  assert.match(result.hidden_strengths[0], /^Recognition/);
+  assert.equal(result.sentences.length, 4);
 });

@@ -13,7 +13,9 @@ npm start
 
 Open http://127.0.0.1:3000.
 
-To use Claude for the analysis, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Without a key the app runs in **offline rules mode**: the same screens, with keyword-based sentiment and a fixed playbook of recommendations. The badge at the top right shows which mode is on.
+The analysis runs locally with no LLM and no API key. It splits each comment into sentences, scores each one with a sentiment lexicon tuned for workplace language, tags themes by keywords, and compares the self review with what others say. Recommendations come from a development playbook, tied to the comments behind them.
+
+Optional: setting `ANTHROPIC_API_KEY` in `.env` switches the analysis to Claude. The badge at the top right shows which mode is on.
 
 ## 1. Add feedback
 
@@ -45,24 +47,25 @@ Opening a person runs the analysis the first time. **Re-run analysis** refreshes
 
 - **Summary** and **sentiment by source**: compare how the person sees themselves with how managers, peers and direct reports see them.
 - **Themes**: sentiment per theme with the number of supporting comments.
-- **Strengths, growth areas, blind spots**: blind spots are where the self review and others disagree.
+- **Strengths, growth areas, blind spots, hidden strengths**: blind spots are where the self review is more positive than others; hidden strengths are where others see more than the person does, which often points to someone who is under-recognized.
 - **Recommended development actions**: concrete steps with a timeframe. "Based on #12, #14" links jump to the exact comments behind each one.
 - **Action plan**: click **Add to plan** on a recommendation, then move it through To do, In progress, Done.
-- **Feedback**: every anonymized comment, with bias or vagueness flags and, in Claude mode, a constructive rewrite the reviewer could learn from.
+- **Feedback**: every anonymized comment, split into sentences. Each sentence is underlined green, amber or red with its score; hover to see its themes. Bias and vagueness flags explain what to change.
 - **Delete employee data** removes all feedback, analysis and plans for that person. The deletion itself is logged.
 
 ## 4. Audit log
 
-Every upload, analysis, plan change and deletion, with who did it. Each AI run records the model, a SHA-256 hash of the exact input, how long it took and token use, so any result can be traced back to its input.
+Every upload, analysis, plan change and deletion, with who did it. Each analysis records the engine, a SHA-256 hash of the exact input, and how long it took, so any result can be traced back to its input.
 
 ## Privacy and responsible AI
 
-- The AI sees only role, department and anonymized comments. Never names or reviewer identities.
+- Analysis runs on the server itself. No feedback is sent to any outside service unless the optional Claude key is set, and even then only role, department and anonymized comments are sent.
 - Sentiment totals are computed in code from per-comment scores, so the numbers are reproducible.
 - Theme names come from a fixed list and every recommendation cites its evidence.
-- If Claude fails or declines, the app falls back to the rule-based analyzer and logs the error.
+- Every score can be explained: sentence scores are shown on screen and the totals are averages of them.
+- If the optional Claude path fails, the app falls back to the local analyzer and logs the error.
 - The server listens on localhost only unless `HOST` is changed.
-- Output is labeled as AI-generated. It supports a conversation; a person makes every decision.
+- Output says which engine produced it. It supports a conversation; a person makes every decision.
 
 ## Reset the demo
 

@@ -70,3 +70,6 @@ pre { white-space: pre-wrap; word-break: break-word; margin: 0; color: var(--mut
 .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #c5cae0; border-top-color: var(--accent); border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; }
 @keyframes s { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.sent { border-bottom: 2px solid transparent; color: inherit; }
+.sent.pos { border-color: var(--pos); } .sent.neg { border-color: var(--neg); } .sent.mid { border-color: #d9b56a; }
+.sent small { font-size: 11px; font-weight: 600; color: var(--muted); }

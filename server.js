@@ -201,7 +201,7 @@ createServer(async (req, res) => {
     if (!file.startsWith(join(ROOT, 'public'))) return send(res, 403, { error: 'Forbidden' });
     const body = await readFile(file).catch(() => null);
     if (!body) return send(res, 404, { error: 'Not found' });
-    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
     res.end(body);
   } catch (e) {
     console.error(e);

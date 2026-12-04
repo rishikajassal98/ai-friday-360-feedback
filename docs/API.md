@@ -45,9 +45,9 @@ curl -X POST http://127.0.0.1:3000/api/feedback -H 'content-type: application/js
 
 ## Run analysis
 
-`POST /api/employees/{id}/analyze` runs Claude (or the offline rules) on that person's feedback and returns the same shape as `GET /api/employees/{id}`.
+`POST /api/employees/{id}/analyze` runs the local NLP analysis (or Claude, if configured) on that person's feedback and returns the same shape as `GET /api/employees/{id}`.
 
-Analysis fields: `summary`, `overall`, `by_source`, `item_sentiment`, `themes[{name, sentiment, evidence_ids}]`, `strengths`, `growth_areas`, `blind_spots`, `recommendations[{title, why, steps, theme, timeframe_weeks, evidence_ids}]`, `rewrites[{feedback_id, suggestion}]`, `mode`, `stale`.
+Analysis fields: `summary`, `overall`, `by_source`, `item_sentiment`, `themes[{name, sentiment, evidence_ids}]`, `strengths`, `growth_areas`, `blind_spots`, `hidden_strengths`, `sentences[{id, text, score, themes}]`, `recommendations[{title, why, steps, theme, timeframe_weeks, evidence_ids}]`, `rewrites[{feedback_id, suggestion}]`, `mode`, `stale`.
 
 Sentiment is -1 to 1.
 
