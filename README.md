@@ -2,6 +2,26 @@
 
 AI Friday Season 3, Use Case 8. Build window: 15 hours.
 
+## Prototype: Compass 360
+
+```bash
+npm install
+cp .env.example .env   # add ANTHROPIC_API_KEY, or leave it empty for offline rules mode
+npm start              # http://127.0.0.1:3000
+npm test
+```
+
+Needs Node.js 22.13+. One dependency (the Claude SDK); storage is Node's built-in SQLite.
+
+- `server.js`: HTTP API, SQLite storage, audit log
+- `lib/ingest.js`: JSON/CSV/TXT parsing, validation, anonymization, bias and vagueness checks
+- `lib/analyze.js`: Claude analysis with structured output, plus the offline rule-based fallback
+- `public/`: the dashboard (plain HTML, CSS, JS)
+- `data/`: synthetic feedback in all three formats
+- `docs/USER_MANUAL.md`, `docs/API.md`: deliverables
+
+Demo path: Add feedback → load sample set → Overview → open Priya Nair (blind spot on communication, a flagged "aggressive" comment) → add a recommendation to the plan → mark it done → Audit log.
+
 ## Problem
 
 Large, diverse companies run 360° feedback (self, peers, managers, HR) but get little out of it:

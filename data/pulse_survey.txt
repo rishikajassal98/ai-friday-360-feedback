@@ -1,0 +1,4 @@
+E101 | survey | Strong technical owner, but cross team communication needs work.
+E102 | survey | Supportive manager, team wants more autonomy.
+E103 | survey | Very collaborative, should get more recognition.
+E104 | survey | Fast learner, needs help with prioritization.

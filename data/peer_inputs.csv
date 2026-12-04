@@ -1,0 +1,6 @@
+employee_id,employee_name,role,department,source,reviewer,rating,comment,date
+E101,Priya Nair,Senior Engineer,Platform,peer,Rohan Das,4,"Priya unblocked our team twice this quarter. A short weekly summary for non-engineers would make her work much more visible.",2026-11-16
+E102,Arjun Mehta,Engineering Manager,Platform,peer,Lina D'Souza,3,"Arjun is reliable but should delegate more and spend time on the hiring plan, which is behind.",2026-11-16
+E103,Sara Thomas,Product Designer,Design,manager,Neha Kapoor,4,"Sara should be considered for the design lead track. Please make sure remote reviews are scheduled so she can attend.",2026-11-17
+E104,Rahul Verma,Data Analyst,Analytics,peer,Kabir Shah,4,"Helpful and humble. Writing a short request intake form would help Rahul manage incoming asks.",2026-11-17
+E104,Rahul Verma,Data Analyst,Analytics,direct_report,anon,4,"Rahul mentors our intern patiently and explains queries step by step.",2026-11-18
